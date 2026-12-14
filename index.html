@@ -27,6 +27,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px 
 button,a.btn{font:600 16px Archivo,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 small{width:100%;text-align:center;color:var(--mute);font-size:13px}
+#firma{position:absolute;right:max(12px,env(safe-area-inset-right));top:6px;font-size:13px;color:var(--mute);pointer-events:none;z-index:5}
 </style>
 </head>
 <body>
@@ -35,6 +36,7 @@ small{width:100%;text-align:center;color:var(--mute);font-size:13px}
   <p>Toca «Ver en mi espacio» y apunta la cámara al piso o a una mesa. Aparece en tamaño real: 19 cm de alto.</p>
 </header>
 <main style="position:relative">
+  <span id="firma">Iván Pérez</span>
   <model-viewer id="mv" src="manometro.glb" alt="Manómetro inalámbrico azul de 0 a 100 psi con conexión roscada"
     ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
     camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="25deg" interaction-prompt="none"
