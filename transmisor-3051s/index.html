@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transmisor 3051S en realidad aumentada</title>
+<meta name="description" content="Modelo 3D de un transmisor de presión inalámbrico en línea (1/2&quot;-14 NPT hembra) para ver en realidad aumentada desde el celular.">
+<meta property="og:title" content="Transmisor 3051S en realidad aumentada">
+<meta property="og:description" content="Ábrelo en tu celular y ponlo sobre tu mesa en tamaño real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--glow:#dcecf7;--ink:#0d1b26;--mute:#4a5b68;--blue:#11689e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#08131c;--glow:#123247;--ink:#eef5fa;--mute:#9db2c2}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse 70% 55% at 50% 42%,var(--glow),var(--bg) 70%) var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+header{padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+h1{font-size:clamp(24px,4.4vw,40px);line-height:1.05;font-weight:800;margin:0}
+header p{margin:4px 0 0;color:var(--mute);font-size:15px}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+#ar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--blue);color:#fff;border:0;font:800 17px Archivo,system-ui,sans-serif;min-height:54px;padding:0 24px;border-radius:999px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px #0004;white-space:nowrap;cursor:pointer}
+#ar svg{width:24px;height:24px;fill:currentColor}
+#noar{position:absolute;left:16px;right:16px;top:6px;margin:0 auto;max-width:460px;background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:14px;display:none}
+footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px 16px max(14px,env(safe-area-inset-bottom))}
+button,a.btn{font:600 16px Archivo,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+small{width:100%;text-align:center;color:var(--mute);font-size:13px}
+#firma{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font-size:13px;color:var(--mute);pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<header>
+  <h1>Transmisor de presión 3051S</h1>
+  <p>Toca «Ver en mi espacio» y apunta la cámara al piso o a una mesa. Aparece en tamaño real: 32 cm de alto con la antena.</p>
+</header>
+<main style="position:relative">
+  <span id="firma">Iván Pérez</span>
+  <model-viewer id="mv" src="transmisor-3051s.glb" alt="Transmisor de presión inalámbrico azul con pantalla, antena y módulo sensor de acero inoxidable"
+    ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+    camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="25deg" interaction-prompt="none"
+    touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
+    camera-orbit="35deg 78deg 0.85m" field-of-view="30deg" min-camera-orbit="auto auto 0.25m" max-camera-orbit="auto auto 2.2m">
+    <button slot="ar-button" id="ar"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.7 8 12 11.7 5.3 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9V13l6-3.3v6.6z"/></svg>Ver en mi espacio</button>
+  </model-viewer>
+  <p id="noar">Para verlo en realidad aumentada, abre este enlace en un celular Android o en un iPhone. Aquí puedes girarlo con el dedo o el mouse.</p>
+</main>
+<footer>
+  <button id="spin" type="button">Pausar giro</button>
+  <button id="share" type="button">Compartir</button>
+  <a class="btn" href="transmisor-3051s.glb" download="transmisor-3051s.glb">Descargar archivo 3D</a>
+  <small>Modelo 3D ilustrativo, no oficial, hecho con las medidas del plano dimensional público del transmisor Rosemount 3051S en línea, inalámbrico.</small>
+</footer>
+<script>
+{
+  const mv = document.getElementById('mv'), spin = document.getElementById('spin'), share = document.getElementById('share');
+  spin.addEventListener('click', () => {
+    mv.autoRotate = !mv.autoRotate;
+    spin.textContent = mv.autoRotate ? 'Pausar giro' : 'Girar';
+  });
+  mv.addEventListener('load', () => {
+    if (!mv.canActivateAR) document.getElementById('noar').style.display = 'block';
+  });
+  mv.addEventListener('ar-status', e => {
+    if (e.detail.status === 'failed') {
+      const n = document.getElementById('noar');
+      n.textContent = 'Este celular no pudo abrir la realidad aumentada. En Android hace falta «Servicios de Google Play para RA» (se instala gratis desde Play Store).';
+      n.style.display = 'block';
+    }
+  });
+  share.addEventListener('click', async () => {
+    const data = { title: 'Transmisor 3051S en realidad aumentada', text: 'Ábrelo en tu celular y ponlo sobre tu mesa:', url: location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(location.href); share.textContent = 'Enlace copiado'; }
+    } catch (e) { if (e.name !== 'AbortError') share.textContent = location.href; }
+  });
+}
+</script>
+</body>
+</html>
