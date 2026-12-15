@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transmisor 3051S Coplanar en realidad aumentada</title>
+<meta name="description" content="Modelo 3D de un transmisor de presión inalámbrico 3051S Coplanar con manifold de 3 válvulas, para ver en realidad aumentada desde el celular.">
+<meta property="og:title" content="Transmisor 3051S Coplanar en realidad aumentada">
+<meta property="og:description" content="Ábrelo en tu celular y ponlo sobre tu mesa en tamaño real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--glow:#dcecf7;--ink:#0d1b26;--mute:#4a5b68;--blue:#11689e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#08131c;--glow:#123247;--ink:#eef5fa;--mute:#9db2c2}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse 70% 55% at 50% 42%,var(--glow),var(--bg) 70%) var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+header{padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+h1{font-size:clamp(24px,4.4vw,40px);line-height:1.05;font-weight:800;margin:0}
+header p{margin:4px 0 0;color:var(--mute);font-size:15px}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+#ar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--blue);color:#fff;border:0;font:800 17px Archivo,system-ui,sans-serif;min-height:54px;padding:0 24px;border-radius:999px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px #0004;white-space:nowrap;cursor:pointer}
+#ar svg{width:24px;height:24px;fill:currentColor}
+#noar{position:absolute;left:16px;right:16px;top:6px;margin:0 auto;max-width:460px;background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:14px;display:none}
+footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px 16px max(14px,env(safe-area-inset-bottom))}
+button,a.btn{font:600 16px Archivo,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+label{display:flex;align-items:center;gap:10px;font-weight:600;flex:1 1 240px;max-width:420px}input[type=range]{flex:1;accent-color:var(--blue);height:44px}output{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right;font-size:15px}
+small{width:100%;text-align:center;color:var(--mute);font-size:13px}
+#firma{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font-size:13px;color:var(--mute);pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<header>
+  <h1>Transmisor 3051S Coplanar</h1>
+  <p>Toca «Ver en mi espacio» y apunta la cámara al piso o a una mesa. Aparece en tamaño real: 38 cm de alto con la antena.</p>
+</header>
+<main style="position:relative">
+  <span id="firma">Iván Pérez</span>
+  <model-viewer id="mv" src="transmisor-3051s-coplanar-v1.glb" alt="Transmisor de presión inalámbrico azul con pantalla y antena, sobre brida Coplanar y manifold de acero de tres válvulas"
+    ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+    camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="25deg" interaction-prompt="none"
+    touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
+    camera-orbit="60deg 75deg 0.95m" animation-crossfade-duration="700" field-of-view="30deg" min-camera-orbit="auto auto 0.25m" max-camera-orbit="auto auto 2.2m">
+    <button slot="ar-button" id="ar"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.7 8 12 11.7 5.3 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9V13l6-3.3v6.6z"/></svg>Ver en mi espacio</button>
+  </model-viewer>
+  <p id="noar">Para verlo en realidad aumentada, abre este enlace en un celular Android o en un iPhone. Aquí puedes girarlo con el dedo o el mouse.</p>
+</main>
+<footer>
+  <button id="spin" type="button">Pausar giro</button>
+  <button id="ant" type="button">Bajar antena</button>
+  <button id="share" type="button">Compartir</button>
+  <label for="psi">Lectura <input id="psi" type="range" min="0" max="150" step="0.5" value="50"><output id="val">50,0 psi</output></label>
+  <a class="btn" href="transmisor-3051s-coplanar-v1.glb" download="transmisor-3051s-coplanar.glb">Descargar archivo 3D</a>
+  <small>Modelo 3D ilustrativo, no oficial, hecho con las medidas del plano dimensional público del transmisor Rosemount 3051S Coplanar inalámbrico y del manifold 305RC3.</small>
+</footer>
+<script>
+{
+  const mv = document.getElementById('mv'), spin = document.getElementById('spin'), share = document.getElementById('share');
+  spin.addEventListener('click', () => {
+    mv.autoRotate = !mv.autoRotate;
+    spin.textContent = mv.autoRotate ? 'Pausar giro' : 'Girar';
+  });
+  mv.addEventListener('load', () => {
+    if (!mv.canActivateAR) document.getElementById('noar').style.display = 'block';
+  });
+  mv.addEventListener('ar-status', e => {
+    if (e.detail.status === 'failed') {
+      const n = document.getElementById('noar');
+      n.textContent = 'Este celular no pudo abrir la realidad aumentada. En Android hace falta «Servicios de Google Play para RA» (se instala gratis desde Play Store).';
+      n.style.display = 'block';
+    }
+  });
+  // ---- Antena: animaciones del archivo 3D ----
+  let antUp = true;
+  const antBtn = document.getElementById('ant');
+  antBtn.addEventListener('click', () => {
+    antUp = !antUp;
+    mv.animationName = antUp ? 'Arriba' : 'Abajo';
+    mv.play();
+    antBtn.textContent = antUp ? 'Bajar antena' : 'Levantar antena';
+  });
+  // ---- Lectura: se redibuja la pantalla LCD y se cambia su textura ----
+  let lcdVal = 50;
+  const lcdCanvas = document.createElement('canvas'); lcdCanvas.width = lcdCanvas.height = 512;
+  const flip = document.createElement('canvas'); flip.width = flip.height = 512;
+const SEG = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', '-': 'g', ' ': '' };
+function seg7(g, ch, x, y, w, h, on, off) {
+  const t = w * .2, k = t * .5, s = .12; // grosor, punta, inclinación
+  const P = (px, py) => [x + px + (h - py) * s, y + py];
+  const bar = (x0, y0, x1, y1) => { // barra con puntas en bisel
+    const hor = y0 === y1, pts = hor
+      ? [P(x0 + k, y0), P(x0 + 2 * k, y0 - k), P(x1 - 2 * k, y0 - k), P(x1 - k, y0), P(x1 - 2 * k, y0 + k), P(x0 + 2 * k, y0 + k)]
+      : [P(x0, y0 + k), P(x0 + k, y0 + 2 * k), P(x0 + k, y1 - 2 * k), P(x0, y1 - k), P(x0 - k, y1 - 2 * k), P(x0 - k, y0 + 2 * k)];
+    g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.fill();
+  };
+  const segs = { a: [0, 0, w, 0], b: [w, 0, w, h / 2], c: [w, h / 2, w, h], d: [0, h, w, h], e: [0, h / 2, 0, h], f: [0, 0, 0, h / 2], g: [0, h / 2, w, h / 2] };
+  for (const [n, c] of Object.entries(segs)) { g.fillStyle = SEG[ch].includes(n) ? on : off; bar(...c); }
+}
+function drawLCD() {
+  const g = lcdCanvas.getContext('2d'), S = 512, on = '#1b2219', off = 'rgba(27,34,25,.07)';
+  const bg = g.createLinearGradient(0, 0, S, S); bg.addColorStop(0, '#c3d0ad'); bg.addColorStop(1, '#a9b894');
+  g.fillStyle = bg; g.fillRect(0, 0, S, S);
+  // texto pequeño superior y unidades
+  g.fillStyle = on; g.font = 'bold 34px Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.fillText('PRESS', 40, 66);
+  g.font = 'bold 28px Arial, sans-serif'; g.textAlign = 'right'; g.fillText('PV', S - 40, 66);
+  // dígitos: 4 posiciones + punto decimal
+  const v = Math.min(lcdVal, 999.9), str = v.toFixed(1).replace('.', '').padStart(4, ' ');
+  const dw = 72, dh = 150, gap = 26, x0 = 70, y0 = 120;
+  for (let i = 0; i < 4; i++) seg7(g, str[i], x0 + i * (dw + gap), y0, dw, dh, on, off);
+  g.fillStyle = on; g.beginPath(); g.arc(x0 + 3 * (dw + gap) - gap / 2 + 2, y0 + dh + 2, 8, 0, 7); g.fill();
+  g.font = 'bold 50px Arial, sans-serif'; g.textAlign = 'right'; g.fillText('PSI', S - 40, 340);
+  // gráfico de barras en segmentos (porcentaje del rango 0–150 psi)
+  const pct = Math.min(lcdVal / 150, 1), n = 20, bw = (S - 80) / n;
+  for (let i = 0; i < n; i++) { g.fillStyle = i < Math.round(pct * n) ? on : off; g.fillRect(40 + i * bw + 2, 400, bw - 5, 34); }
+  g.font = 'bold 26px Arial, sans-serif'; g.textAlign = 'left'; g.fillStyle = on; g.fillText(`${Math.round(pct * 100)} %`, 40, 350);
+  // reflejo leve
+  const gl = g.createLinearGradient(0, 0, S * .6, S); gl.addColorStop(0, 'rgba(255,255,255,.18)'); gl.addColorStop(.5, 'rgba(255,255,255,0)');
+  g.fillStyle = gl; g.fillRect(0, 0, S, S);
+}
+  let busy = false, pending = false;
+  async function updateLCD() {
+    if (busy) { pending = true; return; }
+    const mat = mv.model && mv.model.getMaterialByName('LCD');
+    if (!mat) return;
+    busy = true;
+    drawLCD();
+    const f = flip.getContext('2d'); f.setTransform(1, 0, 0, -1, 0, 512); f.drawImage(lcdCanvas, 0, 0);
+    try { mat.pbrMetallicRoughness.baseColorTexture.setTexture(await mv.createTexture(flip.toDataURL('image/png'))); } catch (e) {}
+    busy = false;
+    if (pending) { pending = false; updateLCD(); }
+  }
+  document.getElementById('psi').addEventListener('input', e => {
+    lcdVal = +e.target.value;
+    document.getElementById('val').textContent = lcdVal.toFixed(1).replace('.', ',') + ' psi';
+    updateLCD();
+  });
+  share.addEventListener('click', async () => {
+    const data = { title: 'Transmisor 3051S Coplanar en realidad aumentada', text: 'Ábrelo en tu celular y ponlo sobre tu mesa:', url: location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(location.href); share.textContent = 'Enlace copiado'; }
+    } catch (e) { if (e.name !== 'AbortError') share.textContent = location.href; }
+  });
+}
+</script>
+</body>
+</html>
